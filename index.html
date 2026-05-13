@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Recipe Book</title>
+</head>
+
+<body>
+
+    <h1>Recipe Search</h1>
+
+    <input type="text" id="searchInput">
+
+    <button onclick="searchRecipe()">Search</button>
+
+    <div id="recipeContainer"></div>
+
+    <script>
+
+        function searchRecipe() {
+
+            var input = document.getElementById("searchInput").value;
+
+            var url = "https://www.themealdb.com/api/json/v1/1/search.php?s=" + input;
+
+            fetch(url)
+
+            .then(function(response) {
+                return response.json();
+            })
+
+            .then(function(data) {
+
+                var recipeContainer = document.getElementById("recipeContainer");
+
+                if (data.meals == null) {
+
+                    recipeContainer.innerHTML = "Recipe Not Found";
+
+                    return;
+                }
+
+                var meal = data.meals[0];
+
+                recipeContainer.innerHTML =
+
+                    "<h2>" + meal.strMeal + "</h2>" +
+
+                    "<img src='" + meal.strMealThumb + "' width='300'>" +
+
+                    "<p>" + meal.strInstructions + "</p>";
+            });
+        }
+
+    </script>
+
+</body>
+
+</html>
